@@ -21,6 +21,9 @@ const blog = defineCollection({
 			draft: z.boolean().default(false),
 			// Old URLs (github.io + Medium) that should 301 to this post.
 			redirectFrom: z.array(z.string()).default([]),
+			// LinkedIn post where this article was shared; shown as a
+			// "Discuss on LinkedIn" link above the comments.
+			linkedinUrl: z.url().optional(),
 			cover: z
 				.object({
 					src: image(),

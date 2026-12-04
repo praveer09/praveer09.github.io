@@ -3,13 +3,15 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Comments from '../components/Comments.astro';
+import Discuss from '../components/Discuss.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate, cover, tags } = Astro.props;
+const { title, description, pubDate, updatedDate, cover, tags, linkedinUrl } =
+	Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = cover ? new URL(cover.src.src, Astro.site).href : undefined;
@@ -126,6 +128,7 @@ const jsonLd = {
 					)}
 				</div>
 			</article>
+			<Discuss linkedinUrl={linkedinUrl} />
 			<Comments />
 		</main>
 		<Footer />
