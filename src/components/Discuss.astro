@@ -1,0 +1,38 @@
+---
+// "Discuss on LinkedIn" link shown above the giscus comments. Most readers
+// don't have a GitHub account, so the LinkedIn post is where the wider
+// conversation happens. Rendered only when a post sets `linkedinUrl` in its
+// frontmatter (filled in after the post is shared).
+interface Props {
+	linkedinUrl?: string;
+}
+
+const { linkedinUrl } = Astro.props;
+---
+
+{linkedinUrl && (
+	<aside class="discuss" aria-label="Discuss this post">
+		<a href={linkedinUrl} target="_blank" rel="noopener">
+			💬 Discuss this post on LinkedIn →
+		</a>
+	</aside>
+)}
+
+<style>
+	.discuss {
+		width: 720px;
+		max-width: calc(100% - 2em);
+		margin: 3em auto 0;
+		padding: 1em 1.25em;
+		border: 1px solid rgba(var(--gray), 30%);
+		border-radius: 8px;
+		background: var(--surface);
+	}
+	.discuss a {
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.discuss a:hover {
+		text-decoration: underline;
+	}
+</style>
