@@ -15,6 +15,7 @@ in Markdown/MDX, and deployed to GitHub Pages.
 - 💬 Comments backed by GitHub Discussions via [giscus](https://giscus.app)
 - 📈 Cookieless visitor stats via Cloudflare Web Analytics
 - 🔎 SEO-friendly with canonical URLs and Open Graph data
+- 🖼️ Social card per post (`/og/<slug>.png`), generated at build time with Satori + resvg
 - 🗺️ Sitemap and RSS feed support
 - 🔤 Self-hosted [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) font
 
