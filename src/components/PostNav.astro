@@ -1,0 +1,122 @@
+---
+// End-of-post navigation: related posts (by shared tags), then the newer and
+// older posts in publish order.
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+
+type Post = CollectionEntry<'blog'>;
+interface Props {
+	related: Post[];
+	newer?: Post;
+	older?: Post;
+}
+
+const { related, newer, older } = Astro.props;
+---
+
+<nav class="post-nav" aria-label="More posts">
+	{related.length > 0 && (
+		<section class="related">
+			<h2>Related posts</h2>
+			<ul>
+				{related.map((post) => (
+					<li>
+						<a href={`/blog/${post.id}/`}>{post.data.title}</a>
+						<span class="date">
+							<FormattedDate date={post.data.pubDate} />
+						</span>
+					</li>
+				))}
+			</ul>
+		</section>
+	)}
+	{(newer || older) && (
+		<div class="prev-next">
+			{older ? (
+				<a class="older" href={`/blog/${older.id}/`}>
+					<span class="label">← Older</span>
+					<span class="title">{older.data.title}</span>
+				</a>
+			) : (
+				<span />
+			)}
+			{newer && (
+				<a class="newer" href={`/blog/${newer.id}/`}>
+					<span class="label">Newer →</span>
+					<span class="title">{newer.data.title}</span>
+				</a>
+			)}
+		</div>
+	)}
+</nav>
+
+<style>
+	.post-nav {
+		width: 720px;
+		max-width: calc(100% - 2em);
+		margin: 3em auto 0;
+		padding: 0 1em;
+	}
+	.related h2 {
+		font-size: 1.25em;
+		margin: 0 0 0.5em;
+	}
+	.related ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.related li {
+		margin: 0.5em 0;
+	}
+	.related a {
+		text-decoration: none;
+	}
+	.related a:hover {
+		text-decoration: underline;
+	}
+	.date {
+		margin-left: 0.5em;
+		color: rgb(var(--gray));
+		font-size: 0.85em;
+		white-space: nowrap;
+	}
+	.prev-next {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1em;
+		margin-top: 2em;
+	}
+	.prev-next a {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25em;
+		padding: 0.75em 1em;
+		border: 1px solid rgba(var(--gray), 30%);
+		border-radius: 8px;
+		text-decoration: none;
+	}
+	.prev-next a:hover {
+		border-color: var(--accent);
+	}
+	.newer {
+		grid-column: 2;
+		text-align: right;
+	}
+	.label {
+		font-size: 0.85em;
+		color: rgb(var(--gray));
+	}
+	.title {
+		color: rgb(var(--gray-dark));
+		font-weight: 700;
+	}
+	@media (max-width: 720px) {
+		.prev-next {
+			grid-template-columns: 1fr;
+		}
+		.newer {
+			grid-column: 1;
+		}
+	}
+</style>

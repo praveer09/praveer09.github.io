@@ -1,13 +1,12 @@
 // One social card per published post, at /og/<slug>.png. Posts with their
 // own `cover` image still get a card, but BlogPost uses the cover instead.
 import type { APIRoute, GetStaticPaths } from 'astro';
-import { type CollectionEntry, getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 import { pngResponse, renderOgImage } from '../../utils/og';
+import { getPosts } from '../../utils/posts';
 
 export const getStaticPaths = (async () => {
-	const posts = (await getCollection('blog')).filter(
-		(post) => !post.data.draft,
-	);
+	const posts = await getPosts();
 	return posts.map((post) => ({ params: { slug: post.id }, props: post }));
 }) satisfies GetStaticPaths;
 
