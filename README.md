@@ -12,7 +12,8 @@ in Markdown/MDX, and deployed to GitHub Pages.
 - 🎨 Styled with Tailwind CSS and the Typography plugin
 - 🌗 Light/dark theme toggle
 - 📊 Diagrams rendered from `mermaid` code blocks to static inline SVG at build time (zero client JS)
-- 💬 Comments backed by GitHub Discussions via [giscus](https://giscus.app)
+- 💬 Comments backed by GitHub Discussions via [giscus](https://giscus.app), plus an
+  optional per-post "Discuss on LinkedIn" link (`linkedinUrl` in frontmatter)
 - 📈 Cookieless visitor stats via Cloudflare Web Analytics
 - 🔎 SEO-friendly with canonical URLs and Open Graph data
 - 🗺️ Sitemap and RSS feed support
