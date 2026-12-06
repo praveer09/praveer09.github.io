@@ -17,6 +17,7 @@ const configured =
 {configured && (
 	<section class="comments" aria-label="Comments">
 		<h2>Comments</h2>
+		<p class="comments-note">Comments use GitHub sign-in.</p>
 		<div id="giscus-container" />
 	</section>
 )}
@@ -76,5 +77,10 @@ const configured =
 		max-width: calc(100% - 2em);
 		margin: 3em auto 0;
 		padding: 1em;
+	}
+	.comments-note {
+		margin-top: -0.5em;
+		color: rgb(var(--gray));
+		font-size: 0.9em;
 	}
 </style>
