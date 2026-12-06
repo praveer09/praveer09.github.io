@@ -283,3 +283,54 @@ figure.beoe svg {
 	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
 }
+
+/*
+  Post enhancements added by src/scripts/enhance-post.ts: a "#" link after each
+  section heading (visible on hover or focus) and a "Copy" button on code
+  blocks.
+*/
+.prose .heading-anchor {
+	margin-left: 0.35em;
+	color: rgb(var(--gray));
+	font-weight: 400;
+	text-decoration: none;
+	opacity: 0;
+	transition: opacity 0.15s;
+}
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose .heading-anchor:focus-visible {
+	opacity: 1;
+}
+@media (hover: none) {
+	.prose .heading-anchor {
+		opacity: 0.6;
+	}
+}
+.prose .code-block {
+	position: relative;
+}
+.prose .copy-code {
+	position: absolute;
+	top: 0.5em;
+	right: 0.5em;
+	padding: 0.2em 0.6em;
+	border: 1px solid rgba(var(--gray), 40%);
+	border-radius: 6px;
+	background: var(--surface);
+	color: rgb(var(--gray-dark));
+	font: inherit;
+	font-size: 0.75rem;
+	cursor: pointer;
+	opacity: 0;
+	transition: opacity 0.15s;
+}
+.prose .code-block:hover .copy-code,
+.prose .copy-code:focus-visible {
+	opacity: 1;
+}
+@media (hover: none) {
+	.prose .copy-code {
+		opacity: 1;
+	}
+}

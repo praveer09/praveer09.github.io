@@ -1,0 +1,63 @@
+---
+// "On this page" list for long posts, built from the rendered headings.
+// Shown only when a post has at least MIN_SECTIONS `##` sections; collapsed
+// by default so it never pushes the opening paragraphs down.
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+	headings: MarkdownHeading[];
+}
+
+const MIN_SECTIONS = 4;
+
+const { headings } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const sections = items.filter((h) => h.depth === 2).length;
+---
+
+{sections >= MIN_SECTIONS && (
+	<details class="toc not-prose">
+		<summary>On this page</summary>
+		<ol>
+			{items.map((h) => (
+				<li class={`depth-${h.depth}`}>
+					<a href={`#${h.slug}`}>{h.text}</a>
+				</li>
+			))}
+		</ol>
+	</details>
+)}
+
+<style>
+	.toc {
+		margin: 0 0 2em;
+		padding: 0.75em 1em;
+		border: 1px solid rgba(var(--gray), 30%);
+		border-radius: 8px;
+		background: var(--surface);
+		font-size: 0.95em;
+	}
+	summary {
+		cursor: pointer;
+		font-weight: 700;
+		color: rgb(var(--gray-dark));
+	}
+	ol {
+		list-style: none;
+		margin: 0.75em 0 0;
+		padding: 0;
+	}
+	li {
+		margin: 0.3em 0;
+	}
+	li.depth-3 {
+		padding-left: 1.25em;
+		font-size: 0.95em;
+	}
+	a {
+		text-decoration: none;
+	}
+	a:hover {
+		text-decoration: underline;
+	}
+</style>

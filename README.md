@@ -17,7 +17,9 @@ in Markdown/MDX, and deployed to GitHub Pages.
 - 📈 Cookieless visitor stats via Cloudflare Web Analytics
 - 🔎 SEO-friendly with canonical URLs and Open Graph data
 - 🖼️ Social card per post (`/og/<slug>.png`), generated at build time with Satori + resvg
-- 🗺️ Sitemap and RSS feed support
+- 🗺️ Sitemap and full-content RSS feed
+- 📖 Reading time, table of contents for long posts, related posts, newer/older links, heading anchors and copy-code buttons
+- 🗄️ "From the archive" note on posts written before 2019
 - 🔤 Self-hosted [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) font
 
 ## 🚀 Project Structure
