@@ -3,6 +3,7 @@ title: 'Keeping up with the code: an agentic workflow for reviewing pull request
 description: 'Pull request reviews are how I stay grounded in a codebase. As change gets cheaper to produce, I built an agentic workflow to protect that habit — here is how it is put together, and what it taught me about which half of reviewing I can hand over.'
 pubDate: '2026-09-06'
 tags: [ai, code-review, automation]
+linkedinUrl: 'https://www.linkedin.com/posts/praveer-gupta-550159a_ai-codereview-softwareengineering-share-7502328741977632769-HnNQ/'
 ---
 
 I have always used pull request reviews to stay grounded. Reading someone else's change is the cheapest
