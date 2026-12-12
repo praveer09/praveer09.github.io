@@ -1,5 +1,5 @@
 ---
-import { getPosts } from '../../utils/posts';
+import { getPosts, tagLabel } from '../../utils/posts';
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
@@ -15,7 +15,7 @@ for (const post of posts) {
 }
 const tags = [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 
-const title = `Tags · ${SITE_TITLE}`;
+const title = `Topics · ${SITE_TITLE}`;
 const description = 'Browse posts by topic.';
 ---
 
@@ -27,12 +27,12 @@ const description = 'Browse posts by topic.';
 	<body>
 		<Header />
 		<main>
-			<h1>Tags</h1>
+			<h1>Topics</h1>
 			<p>Browse posts by topic.</p>
 			<ul class="tag-list">
 				{tags.map(([tag, count]) => (
 					<li>
-						<a href={`/tags/${tag}/`}>{tag}</a>
+						<a href={`/tags/${tag}/`}>{tagLabel(tag)}</a>
 						<span class="count">{count}</span>
 					</li>
 				))}
@@ -40,6 +40,9 @@ const description = 'Browse posts by topic.';
 		</main>
 		<Footer />
 		<style>
+			main {
+				width: 760px;
+			}
 			.tag-list {
 				list-style: none;
 				padding: 0;

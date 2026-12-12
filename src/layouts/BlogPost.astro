@@ -10,7 +10,8 @@ import Header from '../components/Header.astro';
 import PostNav from '../components/PostNav.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import type { MarkdownHeading } from 'astro';
-import { isArchived } from '../utils/posts';
+import AuthorBio from '../components/AuthorBio.astro';
+import { isArchived, tagLabel } from '../utils/posts';
 
 type Post = CollectionEntry<'blog'>;
 type Props = Post['data'] & {
@@ -85,57 +86,60 @@ const jsonLd = {
 				display: block;
 				margin: 0 auto;
 				border-radius: 12px;
-				box-shadow: var(--box-shadow);
 			}
 			.prose {
-				width: 720px;
+				width: var(--measure);
 				max-width: calc(100% - 2em);
 				margin: auto;
-				padding: 1em;
+				padding: 2em 1em 1em;
 				color: rgb(var(--gray-dark));
 			}
 			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
+				margin-bottom: 2.5em;
+			}
+			.post-tags {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25em 1.25em;
+				margin-bottom: 1.25em;
+				font-family: var(--font-sans);
+				font-size: 0.65em;
+				font-weight: 600;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+			}
+			.post-tags a {
+				color: var(--accent);
+				text-decoration: none;
+			}
+			.post-tags a:hover {
+				text-decoration: underline;
 			}
 			.title h1 {
-				margin: 0 0 0.5em 0;
-			}
-			/* Without this the title rule inherits prose's 3em section-break
-			   margins; .title's own padding/margin defines the spacing. */
-			.title hr {
-				margin: 0;
+				margin: 0 0 0.5em;
+				font-size: clamp(2rem, 5vw, 3rem);
+				font-weight: 500;
+				line-height: 1.1;
+				letter-spacing: -0.01em;
 			}
 			.date {
-				margin-bottom: 0.5em;
+				font-family: var(--font-sans);
+				font-size: 0.75em;
 				color: rgb(var(--gray));
 			}
 			.last-updated-on {
 				font-style: italic;
 			}
-			.post-tags {
-				margin-top: 3em;
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.75em;
-			}
-			.post-tags a {
-				color: rgb(var(--gray));
-				text-decoration: none;
-			}
 			.archive-note {
 				margin: 0 0 2em;
-				padding: 0.75em 1em;
-				border-left: 4px solid rgb(var(--gray));
-				border-radius: 4px;
-				background: rgba(var(--gray), 10%);
+				padding: 0.9em 1.1em;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 8px;
+				background: var(--surface);
 				color: rgb(var(--gray-dark));
-				font-size: 0.95em;
-			}
-			.post-tags a:hover {
-				color: rgb(var(--accent));
+				font-family: var(--font-sans);
+				font-size: 0.8em;
+				line-height: 1.55;
 			}
 		</style>
 	</head>
@@ -150,7 +154,15 @@ const jsonLd = {
 					)}
 				</div>
 				<div class="prose">
-					<div class="title">
+					<div class="title not-prose">
+						{tags.length > 0 && (
+							<nav class="post-tags" aria-label="Topics">
+								{tags.map((tag) => (
+									<a href={`/tags/${tag}/`}>{tagLabel(tag)}</a>
+								))}
+							</nav>
+						)}
+						<h1>{title}</h1>
 						<div class="date">
 							<FormattedDate date={pubDate} />
 							<span class="reading-time"> · {minutesRead} min read</span>
@@ -160,8 +172,6 @@ const jsonLd = {
 								</div>
 							)}
 						</div>
-						<h1>{title}</h1>
-						<hr />
 					</div>
 					{archived && (
 						<p class="archive-note not-prose">
@@ -172,13 +182,7 @@ const jsonLd = {
 					)}
 					<TableOfContents headings={headings} />
 					<slot />
-					{tags.length > 0 && (
-						<footer class="post-tags">
-							{tags.map((tag) => (
-								<a href={`/tags/${tag}/`}>#{tag}</a>
-							))}
-						</footer>
-					)}
+					<AuthorBio />
 				</div>
 			</article>
 			<PostNav related={related} newer={newer} older={older} />

@@ -1,5 +1,5 @@
 ---
-import { getPosts } from '../../utils/posts';
+import { getPosts, tagLabel } from '../../utils/posts';
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
@@ -21,8 +21,8 @@ export async function getStaticPaths() {
 }
 
 const { tag, posts } = Astro.props;
-const title = `Posts tagged "${tag}" · ${SITE_TITLE}`;
-const description = `Posts tagged "${tag}".`;
+const title = `${tagLabel(tag)} · ${SITE_TITLE}`;
+const description = `Posts about ${tagLabel(tag)}.`;
 ---
 
 <!doctype html>
@@ -34,9 +34,9 @@ const description = `Posts tagged "${tag}".`;
 		<Header />
 		<main>
 			<p>
-				<a href="/tags/">← All tags</a>
+				<a href="/tags/">← All topics</a>
 			</p>
-			<h1>Posts tagged "{tag}"</h1>
+			<h1>{tagLabel(tag)}</h1>
 			<ul class="post-list">
 				{posts.map((post) => (
 					<li>
@@ -48,6 +48,9 @@ const description = `Posts tagged "${tag}".`;
 		</main>
 		<Footer />
 		<style>
+			main {
+				width: 760px;
+			}
 			.post-list {
 				list-style: none;
 				padding: 0;

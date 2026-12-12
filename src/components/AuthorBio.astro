@@ -1,0 +1,60 @@
+---
+// Short "who wrote this" card at the end of every post.
+import { Image } from 'astro:assets';
+import portrait from '../assets/praveer.jpg';
+---
+
+<aside class="author-bio not-prose" aria-label="About the author">
+	<Image
+		src={portrait}
+		alt=""
+		width={64}
+		height={64}
+		densities={[1, 2]}
+		class="bio-portrait"
+	/>
+	<div>
+		<p class="name">Praveer Gupta</p>
+		<p class="blurb">
+			Writes about solving problems, working well together, and adapting to AI.
+			<a href="/about/">More about me →</a>
+		</p>
+	</div>
+</aside>
+
+<style>
+	.author-bio {
+		display: flex;
+		gap: 1.25em;
+		align-items: center;
+		margin-top: 3.5em;
+		padding-top: 2em;
+		border-top: 1px solid rgb(var(--gray-light));
+		font-family: var(--font-sans);
+	}
+	.author-bio :global(.bio-portrait) {
+		width: 64px;
+		height: 64px;
+		border-radius: 50%;
+		object-fit: cover;
+		flex-shrink: 0;
+	}
+	p {
+		margin: 0;
+	}
+	.name {
+		font-weight: 600;
+		color: rgb(var(--black));
+	}
+	.blurb {
+		font-size: 0.85em;
+		line-height: 1.5;
+		color: rgb(var(--gray));
+	}
+	a {
+		text-decoration: none;
+	}
+	a:hover {
+		text-decoration: underline;
+	}
+</style>

@@ -1,8 +1,10 @@
 ---
+import { Image } from 'astro:assets';
+import portrait from '../assets/praveer.jpg';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { SITE_TITLE } from '../consts';
+import { LINKEDIN_URL, SITE_TITLE } from '../consts';
 ---
 
 <!doctype html>
@@ -10,42 +12,178 @@ import { SITE_TITLE } from '../consts';
 	<head>
 		<BaseHead
 			title={`About | ${SITE_TITLE}`}
-			description="About Praveer Gupta."
+			description="Praveer Gupta has solved problems with technology for 17+ years and led engineering teams for 8. Why he writes, and what about."
 		/>
 	</head>
 	<body>
 		<Header />
 		<main>
-			<h1>About Me</h1>
-			<p>
-				I am an engineering leader with 17+ years of experience building secure,
-				scalable, and product-focused platforms across productivity, cloud, and
-				enterprise software. I enjoy solving complex problems at the
-				intersection of architecture, product, and execution, helping teams turn
-				ambitious ideas into systems that are reliable, measurable, and built
-				for long-term business impact.
-			</p>
-			<p>
-				My journey has spanned product and platform engineering at Microsoft,
-				Expedia Group, ThoughtWorks, and Deloitte Consulting, where I have led
-				teams building everything from enterprise integrations and cloud-native
-				systems to AI-powered growth platforms. More recently, I have been
-				focused on building internal platforms for personalized messaging and
-				campaign execution, helping teams drive growth through more intelligent,
-				data-driven engagement.
-			</p>
-			<p>
-				I care deeply about strong engineering fundamentals, good systems
-				design, and creating teams and products that can scale with the
-				business. I also enjoy working closely with product and business
-				stakeholders to turn technical opportunities into practical outcomes.
-			</p>
-			<p>
-				<a href="https://www.linkedin.com/in/praveer-gupta-550159a/">
-					Connect with me on LinkedIn
-				</a>
-			</p>
+			<section class="hello">
+				<Image
+					src={portrait}
+					alt="Praveer Gupta"
+					width={180}
+					height={180}
+					class="portrait"
+					loading="eager"
+				/>
+				<div>
+					<h1>Hi, I'm Praveer.</h1>
+					<p class="lede">
+						I revel in solving problems, and for 17+ years technology has been
+						my medium. For the last 8 of those years, I've also led engineering
+						teams.
+					</p>
+				</div>
+			</section>
+
+			<div class="columns">
+				<div class="story">
+					<h2>Why I write</h2>
+					<p>
+						Writing makes me think more deeply about what I'm learning. Sharing
+						it means I learn again from the people who read it.
+					</p>
+					<p>
+						I like to understand what a builder intended, so I try things
+						first-hand. As I solve problems, I look for the patterns: in how
+						people work, and in how good things get built.
+					</p>
+					<p>
+						Like most people in tech, I spend my days working with information:
+						notes, documents, decisions and conversations. I'm passionate about
+						anything that helps people collaborate and keep that work organised.
+						Leading teams has made those skills matter even more: they are how a
+						team delivers.
+					</p>
+					<h2>Adapting, again</h2>
+					<p>
+						Throughout my career I've been early to adopt new technologies,
+						products and ways of working. AI is changing how we work once more,
+						and I take every chance to experiment with it and adapt. Much of
+						what I write now comes from those experiments.
+					</p>
+				</div>
+				<aside>
+					<div>
+						<h2 class="eyebrow">Where I've worked</h2>
+						<ul>
+							<li>Microsoft</li>
+							<li>Expedia Group</li>
+							<li>ThoughtWorks</li>
+							<li>Deloitte Consulting</li>
+						</ul>
+					</div>
+					<div>
+						<h2 class="eyebrow">What I write about</h2>
+						<ul>
+							<li>Solving problems</li>
+							<li>Working well together</li>
+							<li>Adapting to AI</li>
+						</ul>
+					</div>
+					<div>
+						<h2 class="eyebrow">Say hello</h2>
+						<a class="button" href={LINKEDIN_URL} rel="me noopener">
+							Connect on LinkedIn
+						</a>
+					</div>
+				</aside>
+			</div>
 		</main>
 		<Footer />
+		<style>
+			.hello {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 2.5em;
+				align-items: center;
+				padding: 2.5em 0 3em;
+				border-bottom: 1px solid rgb(var(--gray-light));
+			}
+			.hello > div {
+				flex: 999 1 420px;
+				min-width: 0;
+			}
+			/* <Image> renders outside this page's style scope. */
+			.hello :global(.portrait) {
+				width: 180px;
+				height: 180px;
+				border-radius: 50%;
+				object-fit: cover;
+				flex-shrink: 0;
+			}
+			h1 {
+				font-size: clamp(2.2rem, 5vw, 3.25rem);
+				margin-bottom: 0.3em;
+			}
+			.lede {
+				font-family: var(--font-serif);
+				font-size: 1.3em;
+				line-height: 1.5;
+				margin: 0;
+			}
+			.columns {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 3em 4em;
+				padding-top: 3em;
+			}
+			.story {
+				flex: 999 1 480px;
+				min-width: 0;
+				max-width: var(--measure);
+				font-family: var(--font-serif);
+				font-size: 1.2em;
+				line-height: 1.65;
+			}
+			.story h2 {
+				font-size: 1.5em;
+				font-weight: 600;
+				margin: 0 0 0.5em;
+			}
+			.story p {
+				margin: 0 0 1.1em;
+			}
+			.story p + h2 {
+				margin-top: 1.5em;
+			}
+			aside {
+				flex: 1 1 220px;
+				min-width: 0;
+				display: flex;
+				flex-direction: column;
+				gap: 2em;
+			}
+			.eyebrow {
+				font-family: var(--font-sans);
+				font-size: 0.75em;
+				font-weight: 600;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				color: var(--accent);
+				margin: 0 0 0.75em;
+			}
+			aside ul {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+				font-size: 0.9em;
+				line-height: 1.8;
+			}
+			.button {
+				display: inline-block;
+				padding: 0.55em 1.1em;
+				border: 1px solid var(--accent);
+				border-radius: 999px;
+				font-size: 0.9em;
+				font-weight: 500;
+				text-decoration: none;
+			}
+			.button:hover {
+				background: var(--accent);
+				color: var(--bg);
+			}
+		</style>
 	</body>
 </html>
