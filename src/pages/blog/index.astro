@@ -1,122 +1,314 @@
 ---
-import { Image } from 'astro:assets';
-import { getPosts } from '../../utils/posts';
+// The Writing page: the newest posts in full, then every other post in a
+// table grouped by year, with the pre-2019 posts under an "Archive" divider.
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { LATEST_POSTS_COUNT, SITE_TITLE } from '../../consts';
+import {
+	ARCHIVE_BEFORE_YEAR,
+	getPosts,
+	isArchived,
+	readingMinutes,
+	tagCounts,
+	tagLabel,
+} from '../../utils/posts';
 
-const posts = await getPosts();
+const posts = await getPosts(); // newest first
+
+const latest = posts
+	.filter((post) => !isArchived(post.data.pubDate))
+	.slice(0, LATEST_POSTS_COUNT);
+const latestIds = new Set(latest.map((post) => post.id));
+const rest = posts.filter((post) => !latestIds.has(post.id));
+
+// Group the rest by year, newest year first.
+const years = [
+	...new Set(rest.map((post) => post.data.pubDate.getFullYear())),
+].map((year) => ({
+	year,
+	archived: year < ARCHIVE_BEFORE_YEAR,
+	posts: rest.filter((post) => post.data.pubDate.getFullYear() === year),
+}));
+const firstArchivedYear = years.find((group) => group.archived)?.year;
+const archivedYears = years.filter((group) => group.archived);
+const archiveRange =
+	archivedYears.length > 0
+		? `${archivedYears.at(-1)?.year}–${archivedYears[0]?.year}`
+		: '';
+
+const topics = tagCounts(posts).slice(0, 8);
+const topicOf = (tags: string[]) => (tags[0] ? tagLabel(tags[0]) : '');
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<BaseHead
-			title={`All Posts | ${SITE_TITLE}`}
-			description={SITE_DESCRIPTION}
+			title={`Writing | ${SITE_TITLE}`}
+			description="Everything Praveer Gupta has written: the latest posts on solving problems, working well together and adapting to AI, and the archive."
 		/>
-		<style>
-			main {
-				width: 960px;
-			}
-			.page-title {
-				margin: 0 0 2rem;
-			}
-			ul {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 2rem;
-				list-style-type: none;
-				margin: 0;
-				padding: 0;
-			}
-			ul li {
-				width: calc(50% - 1rem);
-			}
-			ul li * {
-				text-decoration: none;
-				transition: 0.2s ease;
-			}
-			ul li:first-child {
-				width: 100%;
-				margin-bottom: 1rem;
-				text-align: center;
-			}
-			ul li:first-child img {
-				width: 100%;
-			}
-			ul li:first-child .title {
-				font-size: 2.369rem;
-			}
-			ul li img {
-				margin-bottom: 0.5rem;
-				border-radius: 12px;
-			}
-			ul li a {
-				display: block;
-			}
-			.title {
-				margin: 0;
-				color: rgb(var(--black));
-				line-height: 1;
-			}
-			.date {
-				margin: 0;
-				color: rgb(var(--gray));
-			}
-			ul li a:hover h4,
-			ul li a:hover .date {
-				color: rgb(var(--accent));
-			}
-			ul a:hover img {
-				box-shadow: var(--box-shadow);
-			}
-			@media (max-width: 720px) {
-				ul {
-					gap: 0.5em;
-				}
-				ul li {
-					width: 100%;
-					text-align: center;
-				}
-				ul li:first-child {
-					margin-bottom: 0;
-				}
-				ul li:first-child .title {
-					font-size: 1.563em;
-				}
-			}
-		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
-			<h1 class="page-title">All Posts</h1>
+			<h1>Writing</h1>
+			<p class="lede">
+				New posts on solving problems, working well together and adapting to AI,
+				followed by the archive.
+			</p>
+
+			<nav class="topics" aria-label="Topics">
+				{topics.map(({ tag, count }) => (
+					<a href={`/tags/${tag}/`}>
+						{tagLabel(tag)} <span>{count}</span>
+					</a>
+				))}
+				<a class="all-topics" href="/tags/">
+					All topics →
+				</a>
+			</nav>
+
 			<section>
-				<ul>
-					{posts.map((post) => (
+				<h2 class="eyebrow">Latest</h2>
+				<ul class="latest">
+					{latest.map((post) => (
 						<li>
 							<a href={`/blog/${post.id}/`}>
-								{post.data.cover && (
-									<Image
-										width={720}
-										height={360}
-										src={post.data.cover.src}
-										alt={post.data.cover.alt}
-									/>
-								)}
-								<h4 class="title">{post.data.title}</h4>
-								<p class="date">
+								<span class="meta">
 									<FormattedDate date={post.data.pubDate} />
-								</p>
+									<span>{readingMinutes(post.body)} min read</span>
+								</span>
+								<span class="body">
+									<span class="title">{post.data.title}</span>
+									<span class="desc">{post.data.description}</span>
+								</span>
 							</a>
 						</li>
 					))}
 				</ul>
 			</section>
+
+			{years.length > 0 && (
+				<section>
+					<h2 class="eyebrow">Earlier</h2>
+					<table class="all-posts">
+						<thead>
+							<tr>
+								<th scope="col">Title</th>
+								<th scope="col" class="topic">
+									Topic
+								</th>
+								<th scope="col" class="date">
+									Date
+								</th>
+							</tr>
+						</thead>
+						{years.map((group) => (
+							<tbody>
+								{group.year === firstArchivedYear && (
+									<tr class="divider">
+										<th colspan="3" scope="rowgroup">
+											Archive · {archiveRange}
+											<span>
+												Java, functional and reactive programming. Older, but
+												still useful.
+											</span>
+										</th>
+									</tr>
+								)}
+								<tr class="year">
+									<th colspan="3" scope="rowgroup">
+										{group.year}
+									</th>
+								</tr>
+								{group.posts.map((post) => (
+									<tr>
+										<td>
+											<a href={`/blog/${post.id}/`}>{post.data.title}</a>
+										</td>
+										<td class="topic">{topicOf(post.data.tags)}</td>
+										<td class="date">
+											<FormattedDate date={post.data.pubDate} />
+										</td>
+									</tr>
+								))}
+							</tbody>
+						))}
+					</table>
+				</section>
+			)}
 		</main>
 		<Footer />
+		<style>
+			h1 {
+				font-size: clamp(2.2rem, 5vw, 3.25rem);
+				margin: 0.5em 0 0.25em;
+			}
+			.lede {
+				font-family: var(--font-serif);
+				font-size: 1.2em;
+				line-height: 1.5;
+				max-width: 640px;
+				margin: 0 0 1.5em;
+			}
+			.topics {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5em;
+				align-items: center;
+				margin-bottom: 3.5em;
+			}
+			.topics a {
+				padding: 0.35em 0.85em;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 999px;
+				font-size: 0.85em;
+				color: rgb(var(--gray-dark));
+				text-decoration: none;
+			}
+			.topics a span {
+				color: rgb(var(--gray));
+			}
+			.topics a:hover {
+				border-color: var(--accent);
+				color: var(--accent);
+			}
+			.topics .all-topics {
+				border-color: transparent;
+				color: var(--accent);
+			}
+			.eyebrow {
+				font-family: var(--font-sans);
+				font-size: 0.75em;
+				font-weight: 600;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				color: var(--accent);
+				margin: 0 0 0.5em;
+			}
+			.latest {
+				list-style: none;
+				margin: 0 0 4em;
+				padding: 0;
+			}
+			.latest a {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5em 3em;
+				padding: 1.6em 0;
+				border-top: 1px solid rgb(var(--gray-light));
+				text-decoration: none;
+				color: rgb(var(--black));
+			}
+			.meta {
+				flex: 0 0 9em;
+				display: flex;
+				flex-direction: column;
+				padding-top: 0.4em;
+				font-size: 0.85em;
+				color: rgb(var(--gray));
+			}
+			.body {
+				flex: 1 1 480px;
+				min-width: 0;
+				display: flex;
+				flex-direction: column;
+				gap: 0.4em;
+			}
+			.latest .title {
+				font-family: var(--font-serif);
+				font-size: 1.75em;
+				font-weight: 500;
+				line-height: 1.2;
+			}
+			.latest a:hover .title {
+				color: var(--accent);
+			}
+			.desc {
+				font-family: var(--font-serif);
+				font-size: 1.1em;
+				line-height: 1.5;
+				color: rgb(var(--gray-dark));
+			}
+			.all-posts {
+				width: 100%;
+				border-collapse: collapse;
+			}
+			.all-posts thead th {
+				padding: 0.75em 0;
+				border-bottom: 1px solid rgb(var(--black));
+				font-size: 0.7em;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				text-align: left;
+				color: rgb(var(--gray));
+			}
+			.all-posts td {
+				padding: 0.7em 0;
+				border-bottom: 1px solid rgb(var(--gray-light));
+				vertical-align: baseline;
+			}
+			.all-posts td a {
+				font-family: var(--font-serif);
+				font-size: 1.1em;
+				color: rgb(var(--black));
+				text-decoration: none;
+			}
+			.all-posts td a:hover {
+				color: var(--accent);
+			}
+			.all-posts .topic {
+				padding-left: 1em;
+				padding-right: 1em;
+				font-size: 0.85em;
+				color: rgb(var(--gray-dark));
+				white-space: nowrap;
+			}
+			.all-posts .date {
+				text-align: right;
+				font-size: 0.85em;
+				color: rgb(var(--gray));
+				white-space: nowrap;
+			}
+			.all-posts .year th {
+				padding: 1.5em 0 0.4em;
+				font-family: var(--font-serif);
+				font-size: 1.2em;
+				font-weight: 600;
+				text-align: left;
+				color: var(--accent);
+				border-bottom: 1px solid rgb(var(--gray-light));
+			}
+			.all-posts .divider th {
+				padding: 3em 0 0.25em;
+				font-size: 0.75em;
+				font-weight: 600;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				text-align: left;
+				color: var(--accent);
+			}
+			/* Directly under the table header (no newer posts yet): less space. */
+			.all-posts tbody:first-of-type .divider th {
+				padding-top: 1.25em;
+			}
+			.all-posts .divider span {
+				display: block;
+				margin-top: 0.4em;
+				font-size: 1.15em;
+				font-weight: 400;
+				letter-spacing: 0;
+				text-transform: none;
+				color: rgb(var(--gray));
+			}
+			@media (max-width: 720px) {
+				.all-posts .topic {
+					display: none;
+				}
+			}
+		</style>
 	</body>
 </html>

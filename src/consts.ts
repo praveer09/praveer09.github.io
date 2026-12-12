@@ -10,6 +10,10 @@ export const LINKEDIN_URL =
 
 // Post ids (folder names under src/content/blog) shown under "Start here" on
 // the home page, in this order. Change them as better posts arrive.
+// How many of the newest (non-archive) posts the Writing page shows in full,
+// with descriptions. Older posts move into the table below.
+export const LATEST_POSTS_COUNT = 5;
+
 export const FEATURED_POSTS = [
 	'keeping-up-with-the-code-an-agentic-workflow-for-reviewing-pull-requests',
 	'a-new-way-to-learn-and-build-software',
