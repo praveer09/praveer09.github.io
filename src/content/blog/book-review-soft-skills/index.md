@@ -2,6 +2,7 @@
 title: "Book Review - Soft Skills: The software developer's life manual"
 description: "A review of 'Soft Skills: The Software Developer's Life Manual' and how it helped me grow professionally and personally."
 pubDate: '2016-07-19'
+tags: [books]
 redirectFrom:
   - '/book-review-soft-skills-the-software-developers-life-manual-b44b2cecf1c4'
   - '/book-review/2016/07/19/book-review-soft-skills/'
