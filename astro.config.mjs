@@ -15,6 +15,12 @@ export default defineConfig({
 		// Let ```mermaid blocks pass through Astro's Shiki highlighter untouched so
 		// rehype-mermaid can transform them (otherwise they're rendered as code).
 		syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid'] },
+		// Light and dark code colours, switched by the site theme in global.css
+		// (defaultColor: false emits CSS variables instead of fixed colours).
+		shikiConfig: {
+			themes: { light: 'github-light', dark: 'github-dark' },
+			defaultColor: false,
+		},
 		// Render ```mermaid code blocks to static inline SVG at build time
 		// (zero client JS) via headless Chromium, emitting
 		// <figure class="beoe mermaid"><svg>…</svg></figure>.
