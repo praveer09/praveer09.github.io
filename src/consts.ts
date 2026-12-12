@@ -3,7 +3,7 @@
 
 export const SITE_TITLE = "Praveer's Musings";
 export const SITE_DESCRIPTION =
-	'Praveer Gupta writes to think more deeply about solving problems, the craft of building software, and adapting to AI.';
+	"Praveer Gupta's notes on solving problems, building software and adapting to AI.";
 
 export const LINKEDIN_URL =
 	'https://www.linkedin.com/in/praveer-gupta-550159a/';
