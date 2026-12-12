@@ -3,7 +3,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import { FEATURED_POSTS, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import {
 	getPosts,
 	isArchived,
@@ -14,16 +14,8 @@ import {
 
 const posts = await getPosts();
 
-// "Start here": the chosen posts, in the chosen order; newest posts if none.
-const featured = FEATURED_POSTS.map((id) =>
-	posts.find((post) => post.id === id),
-).filter((post) => post !== undefined);
-const startHere = featured.length > 0 ? featured : posts.slice(0, 3);
-const startHereIds = new Set(startHere.map((post) => post.id));
-
-const recent = posts.filter(
-	(post) => !startHereIds.has(post.id) && !isArchived(post.data.pubDate),
-);
+// The three newest posts; a new post shows up here as soon as it is published.
+const latest = posts.slice(0, 3);
 const archive = posts.filter((post) => isArchived(post.data.pubDate));
 const archiveYears = archive.map((post) => post.data.pubDate.getFullYear());
 const topics = tagCounts(posts).slice(0, 10);
@@ -54,32 +46,17 @@ const themes = [
 		<main>
 			<section class="intro">
 				<h1>
-					I write to think more deeply about solving problems, and the craft of
-					building.
+					Notes on solving problems, building software and adapting to AI.
 				</h1>
-				<p class="lede">
-					I'm Praveer. I've loved solving problems with technology for 17+
-					years, and for the last 8 I've also led teams. Writing is how I make
-					sense of what I'm learning, and sharing it is how I learn more.
-				</p>
 				<a class="more" href="/about/">
-					More about me →
+					About me →
 				</a>
 			</section>
 
-			<section class="themes" aria-label="What I write about">
-				{themes.map((theme) => (
-					<div>
-						<h2>{theme.title}</h2>
-						<p>{theme.text}</p>
-					</div>
-				))}
-			</section>
-
 			<section>
-				<h2 class="eyebrow">Start here</h2>
-				<div class="start-here">
-					{startHere.map((post) => (
+				<h2 class="eyebrow">Latest posts</h2>
+				<div class="latest-posts">
+					{latest.map((post) => (
 						<a href={`/blog/${post.id}/`}>
 							<span class="meta">
 								<FormattedDate date={post.data.pubDate} /> ·{' '}
@@ -92,23 +69,20 @@ const themes = [
 				</div>
 			</section>
 
+			<section class="themes-section">
+				<h2 class="eyebrow">What I write about</h2>
+				<div class="themes">
+					{themes.map((theme) => (
+						<div>
+							<h3>{theme.title}</h3>
+							<p>{theme.text}</p>
+						</div>
+					))}
+				</div>
+			</section>
+
 			<div class="columns">
 				<div class="lists">
-					{recent.length > 0 && (
-						<section>
-							<h2 class="eyebrow">Latest</h2>
-							<ul class="post-list">
-								{recent.map((post) => (
-									<li>
-										<a href={`/blog/${post.id}/`}>
-											<span class="title">{post.data.title}</span>
-											<FormattedDate date={post.data.pubDate} />
-										</a>
-									</li>
-								))}
-							</ul>
-						</section>
-					)}
 					{archive.length > 0 && (
 						<section>
 							<h2 class="eyebrow">
@@ -151,21 +125,16 @@ const themes = [
 		</main>
 		<Footer />
 		<style>
+			/* Kept short so the first posts show without scrolling. */
 			.intro {
 				max-width: 760px;
-				padding: 3em 0 2.5em;
+				padding: 1.75em 0 2em;
 			}
 			.intro h1 {
-				font-size: clamp(2.2rem, 5vw, 3.5rem);
-				line-height: 1.08;
+				font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+				line-height: 1.12;
 				letter-spacing: -0.01em;
-				margin-bottom: 0.45em;
-			}
-			.lede {
-				font-family: var(--font-serif);
-				font-size: 1.3em;
-				line-height: 1.5;
-				margin: 0 0 1em;
+				margin-bottom: 0.4em;
 			}
 			.more {
 				font-weight: 500;
@@ -174,15 +143,17 @@ const themes = [
 			.more:hover {
 				text-decoration: underline;
 			}
+			.themes-section {
+				margin-bottom: 4em;
+			}
 			.themes {
 				display: grid;
 				grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 				gap: 2em;
-				padding: 2em 0 0;
-				margin-bottom: 4em;
+				padding-top: 1.5em;
 				border-top: 1px solid rgb(var(--gray-light));
 			}
-			.themes h2 {
+			.themes h3 {
 				font-size: 1.3em;
 				font-weight: 600;
 				margin-bottom: 0.3em;
@@ -201,7 +172,7 @@ const themes = [
 				color: var(--accent);
 				margin: 0 0 1.25em;
 			}
-			.start-here {
+			.latest-posts {
 				display: grid;
 				grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 				gap: 2.5em;
@@ -209,27 +180,27 @@ const themes = [
 				margin-bottom: 4em;
 				border-top: 1px solid rgb(var(--black));
 			}
-			.start-here a {
+			.latest-posts a {
 				display: flex;
 				flex-direction: column;
 				gap: 0.6em;
 				text-decoration: none;
 				color: rgb(var(--black));
 			}
-			.start-here .meta {
+			.latest-posts .meta {
 				font-size: 0.8em;
 				color: rgb(var(--gray));
 			}
-			.start-here .title {
+			.latest-posts .title {
 				font-family: var(--font-serif);
 				font-size: 1.5em;
 				font-weight: 500;
 				line-height: 1.2;
 			}
-			.start-here a:hover .title {
+			.latest-posts a:hover .title {
 				color: var(--accent);
 			}
-			.start-here .desc {
+			.latest-posts .desc {
 				font-family: var(--font-serif);
 				font-size: 1.05em;
 				line-height: 1.5;

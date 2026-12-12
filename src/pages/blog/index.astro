@@ -1,5 +1,5 @@
 ---
-// The Writing page: the newest posts in full, then every other post in a
+// The Blog page: the newest posts in full, then every other post in a
 // table grouped by year, with the pre-2019 posts under an "Archive" divider.
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
@@ -46,14 +46,14 @@ const topicOf = (tags: string[]) => (tags[0] ? tagLabel(tags[0]) : '');
 <html lang="en">
 	<head>
 		<BaseHead
-			title={`Writing | ${SITE_TITLE}`}
+			title={`Blog | ${SITE_TITLE}`}
 			description="Everything Praveer Gupta has written: the latest posts on solving problems, working well together and adapting to AI, and the archive."
 		/>
 	</head>
 	<body>
 		<Header />
 		<main>
-			<h1>Writing</h1>
+			<h1>Blog</h1>
 			<p class="lede">
 				New posts on solving problems, working well together and adapting to AI,
 				followed by the archive.
