@@ -21,8 +21,8 @@ in Markdown/MDX, and deployed to GitHub Pages.
 - 📖 Reading time, table of contents for long posts, related posts, newer/older links, heading anchors and copy-code buttons
 - 🗄️ "From the archive" note on posts written before 2019
 - 🔤 Editorial look: [Newsreader](https://fonts.google.com/specimen/Newsreader) for reading and [Inter](https://rsms.me/inter/) for the interface, self-hosted at build time via the Astro Fonts API
-- 🏠 Home page with "Start here" posts (`FEATURED_POSTS` in `src/consts.ts`), topics and the archive; an author card ends each post
-- 🗂️ Writing page (`/blog`): the newest posts in full (`LATEST_POSTS_COUNT`), then a table of every other post by year, with the archive marked
+- 🏠 Home page with the latest posts, themes, topics and the archive; an author card ends each post
+- 🗂️ Blog page (`/blog`): the newest posts in full (`LATEST_POSTS_COUNT`), then a table of every other post by year, with the archive marked
 
 ## 🚀 Project Structure
 
