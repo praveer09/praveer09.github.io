@@ -22,15 +22,19 @@
  */
 
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
-	--bg: #ffffff;
+	/* "Editorial" palette: warm paper, ink, one deep green accent. */
+	--accent: #1f6f5c;
+	--accent-dark: #14493d;
+	--black: 26, 26, 26;
+	--gray: 110, 104, 99;
+	--gray-light: 231, 227, 218;
+	--gray-dark: 41, 37, 36;
+	--gray-gradient: #fbfaf7, #fbfaf7;
+	--bg: #fbfaf7;
 	--surface: #ffffff;
+	--measure: 680px;
+	--code-bg: #f4f1ea;
+	--page: 1040px;
 	--box-shadow:
 		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
 		0 16px 32px rgba(var(--gray), 33%);
@@ -42,23 +46,25 @@
   a blocking inline script in BaseHead (no flash of the wrong theme on load).
 */
 html[data-theme='dark'] {
-	--accent: #8c9eff;
-	--accent-dark: #aeb8ff;
-	--black: 235, 237, 240;
-	--gray: 145, 158, 187;
-	--gray-light: 42, 48, 62;
-	--gray-dark: 200, 206, 218;
-	--gray-gradient: rgba(30, 34, 46, 60%), #0d0f16;
-	--bg: #0d0f16;
-	--surface: #161922;
+	--accent: #7cc9b1;
+	--accent-dark: #a6dccb;
+	--black: 236, 233, 226;
+	--gray: 168, 161, 152;
+	--gray-light: 52, 49, 45;
+	--gray-dark: 216, 211, 202;
+	--gray-gradient: #151412, #151412;
+	--bg: #151412;
+	--surface: #1d1c19;
+	--code-bg: #1d1c19;
 	color-scheme: dark;
 }
 /*
   The post body wrapper carries Tailwind Typography's `prose` class, whose color
-  tokens default to dark-on-light. In dark mode re-point them to the site's dark
-  palette so bold text, blockquotes, links, headings and borders stay legible.
+  tokens have their own grey palette. Re-point them to the site's palette (in
+  both themes, since the tokens above switch with the theme) so bold text,
+  blockquotes, links, headings and borders match.
 */
-html[data-theme='dark'] .prose {
+.prose {
 	--tw-prose-body: rgb(var(--gray-dark));
 	--tw-prose-headings: rgb(var(--black));
 	--tw-prose-lead: rgb(var(--gray-dark));
@@ -72,8 +78,8 @@ html[data-theme='dark'] .prose {
 	--tw-prose-captions: rgb(var(--gray));
 	--tw-prose-kbd: rgb(var(--black));
 	--tw-prose-code: rgb(var(--black));
-	--tw-prose-pre-code: rgb(var(--gray-light));
-	--tw-prose-pre-bg: rgb(var(--gray-light));
+	--tw-prose-pre-code: #e7e5e4;
+	--tw-prose-pre-bg: #1c1917;
 	--tw-prose-th-borders: rgb(var(--gray-light));
 	--tw-prose-td-borders: rgb(var(--gray-light));
 }
@@ -85,7 +91,7 @@ html[data-theme='dark'] .prose {
 */
 @layer base {
 	body {
-		font-family: var(--font-atkinson);
+		font-family: var(--font-sans);
 		margin: 0;
 		padding: 0;
 		text-align: left;
@@ -95,11 +101,11 @@ html[data-theme='dark'] .prose {
 		word-wrap: break-word;
 		overflow-wrap: break-word;
 		color: rgb(var(--gray-dark));
-		font-size: 20px;
-		line-height: 1.7;
+		font-size: 17px;
+		line-height: 1.6;
 	}
 	main {
-		width: 720px;
+		width: var(--page);
 		max-width: calc(100% - 2em);
 		margin: auto;
 		padding: 3em 1em;
@@ -112,16 +118,18 @@ html[data-theme='dark'] .prose {
 	h6 {
 		margin: 0 0 0.5rem 0;
 		color: rgb(var(--black));
-		line-height: 1.2;
+		font-family: var(--font-serif);
+		font-weight: 500;
+		line-height: 1.15;
 	}
 	h1 {
-		font-size: 3.052em;
+		font-size: 3.2em;
 	}
 	h2 {
-		font-size: 2.441em;
+		font-size: 1.9em;
 	}
 	h3 {
-		font-size: 1.953em;
+		font-size: 1.5em;
 	}
 	h4 {
 		font-size: 1.563em;
@@ -170,7 +178,7 @@ html[data-theme='dark'] .prose {
 		all: unset;
 	}
 	blockquote {
-		border-left: 4px solid var(--accent);
+		border-left: 2px solid var(--accent);
 		padding: 0 0 0 20px;
 		margin: 0;
 		font-size: 1.333em;
@@ -181,7 +189,7 @@ html[data-theme='dark'] .prose {
 	}
 	@media (max-width: 720px) {
 		body {
-			font-size: 18px;
+			font-size: 16px;
 		}
 		main {
 			padding: 1em;
@@ -196,36 +204,83 @@ html[data-theme='dark'] .prose {
   code "pill", code blocks, the accent blockquote, and the editorial table.
 */
 .prose {
-	font-size: 1.125rem;
+	font-family: var(--font-serif);
+	font-size: 1.25rem;
+	line-height: 1.65;
 }
 .prose p {
-	margin-bottom: 2em;
+	margin-bottom: 1.25em;
+}
+.prose h2,
+.prose h3,
+.prose h4 {
+	font-family: var(--font-serif);
+	font-weight: 600;
+	letter-spacing: -0.005em;
+}
+/* Code, tables and diagrams read better in the UI font than in the serif. */
+.prose pre,
+.prose code {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.prose table,
+.prose figcaption {
+	font-family: var(--font-sans);
+	font-size: 0.85em;
 }
 .prose a {
 	color: var(--accent);
 }
 .prose code {
-	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
+	font-size: 0.85em;
+	padding: 0.1em 0.35em;
+	background-color: var(--code-bg);
+	border: 1px solid rgb(var(--gray-light));
+	border-radius: 4px;
 }
 /* Tailwind Typography wraps inline code in literal backticks — suppress them. */
 .prose code::before,
 .prose code::after {
 	content: none;
 }
+/*
+  Code blocks. Shiki emits both themes' colours as CSS variables
+  (--shiki-light / --shiki-dark); pick the one for the active site theme.
+*/
 .prose pre {
-	padding: 1.5em;
-	border-radius: 8px;
+	margin: 1.75em 0;
+	padding: 1.1em 1.25em;
+	background-color: var(--code-bg);
+	border: 1px solid rgb(var(--gray-light));
+	border-radius: 10px;
+	font-size: 0.75em;
+	line-height: 1.65;
+	tab-size: 2;
+	overflow-x: auto;
 }
 .prose pre > code {
 	all: unset;
 }
+.astro-code,
+.astro-code span {
+	color: var(--shiki-light);
+}
+html[data-theme='dark'] .astro-code,
+html[data-theme='dark'] .astro-code span {
+	color: var(--shiki-dark);
+}
 .prose blockquote {
-	border-left: 4px solid var(--accent);
-	padding: 0 0 0 20px;
-	margin: 0;
-	font-size: 1.333em;
+	border-left: 2px solid var(--accent);
+	padding: 0 0 0 24px;
+	margin: 1.5em 0;
+	font-size: 1.15em;
+	font-style: normal;
+	color: rgb(var(--black));
+}
+/* Typography adds curly quotes around blockquote paragraphs; the rule is enough. */
+.prose blockquote p:first-of-type::before,
+.prose blockquote p:last-of-type::after {
+	content: none;
 }
 /*
   Tailwind Typography declares the table header underline and row dividers as
@@ -308,29 +363,43 @@ figure.beoe svg {
 	}
 }
 .prose .code-block {
-	position: relative;
+	margin: 1.75em 0;
+	background-color: var(--code-bg);
+	border: 1px solid rgb(var(--gray-light));
+	border-radius: 10px;
+	overflow: hidden;
+}
+.prose .code-block pre {
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+}
+.prose .code-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1em;
+	padding: 0.35em 0.6em 0.35em 1.25em;
+	border-bottom: 1px solid rgb(var(--gray-light));
+	font-family: var(--font-sans);
+	font-size: 0.65em;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: rgb(var(--gray));
 }
 .prose .copy-code {
-	position: absolute;
-	top: 0.5em;
-	right: 0.5em;
-	padding: 0.2em 0.6em;
-	border: 1px solid rgba(var(--gray), 40%);
+	padding: 0.3em 0.75em;
+	border: 1px solid transparent;
 	border-radius: 6px;
-	background: var(--surface);
-	color: rgb(var(--gray-dark));
+	background: transparent;
+	color: rgb(var(--gray));
 	font: inherit;
-	font-size: 0.75rem;
+	letter-spacing: 0.04em;
 	cursor: pointer;
-	opacity: 0;
-	transition: opacity 0.15s;
 }
-.prose .code-block:hover .copy-code,
+.prose .copy-code:hover,
 .prose .copy-code:focus-visible {
-	opacity: 1;
-}
-@media (hover: none) {
-	.prose .copy-code {
-		opacity: 1;
-	}
+	border-color: rgb(var(--gray-light));
+	color: var(--accent);
 }

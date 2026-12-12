@@ -2,6 +2,7 @@
 title: 'Spring up an application quickly with Spring Boot'
 description: 'A video walkthrough of how Spring Boot lets you spring up an application quickly with sensible defaults.'
 pubDate: '2016-11-05'
+tags: [java, spring]
 redirectFrom:
   - '/spring-up-an-application-quickly-with-spring-boot-46ce3f8fc51b'
   - '/technology/2016/11/05/spring-up-an-application-quickly-with-spring-boot/'

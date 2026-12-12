@@ -26,9 +26,9 @@ const fonts = [
 	},
 ];
 
-const ACCENT = '#2337ff';
-const INK = '#0f1219';
-const MUTED = '#60739f';
+const ACCENT = '#1f6f5c';
+const INK = '#1a1a1a';
+const MUTED = '#6e6863';
 
 interface CardOptions {
 	title: string;
@@ -68,7 +68,7 @@ export async function renderOgImage({ title, meta }: CardOptions) {
 			paddingBottom: 56,
 			paddingLeft: 72,
 			paddingRight: 72,
-			background: '#ffffff',
+			background: '#fbfaf7',
 			borderLeft: `24px solid ${ACCENT}`,
 			fontFamily: 'Atkinson',
 			color: INK,

@@ -15,6 +15,12 @@ export default defineConfig({
 		// Let ```mermaid blocks pass through Astro's Shiki highlighter untouched so
 		// rehype-mermaid can transform them (otherwise they're rendered as code).
 		syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid'] },
+		// Light and dark code colours, switched by the site theme in global.css
+		// (defaultColor: false emits CSS variables instead of fixed colours).
+		shikiConfig: {
+			themes: { light: 'github-light', dark: 'github-dark' },
+			defaultColor: false,
+		},
 		// Render ```mermaid code blocks to static inline SVG at build time
 		// (zero client JS) via headless Chromium, emitting
 		// <figure class="beoe mermaid"><svg>…</svg></figure>.
@@ -51,27 +57,25 @@ export default defineConfig({
 		plugins: [tailwindcss()],
 	},
 	fonts: [
+		// Serif for headings and reading; sans for navigation and small UI text.
+		// Downloaded at build time and served from this site.
 		{
-			provider: fontProviders.local(),
-			name: 'Atkinson',
-			cssVariable: '--font-atkinson',
-			fallbacks: ['sans-serif'],
-			options: {
-				variants: [
-					{
-						src: ['./src/assets/fonts/atkinson-regular.woff'],
-						weight: 400,
-						style: 'normal',
-						display: 'swap',
-					},
-					{
-						src: ['./src/assets/fonts/atkinson-bold.woff'],
-						weight: 700,
-						style: 'normal',
-						display: 'swap',
-					},
-				],
-			},
+			provider: fontProviders.google(),
+			name: 'Newsreader',
+			cssVariable: '--font-serif',
+			weights: [400, 500, 600],
+			styles: ['normal', 'italic'],
+			subsets: ['latin'],
+			fallbacks: ['Georgia', 'serif'],
+		},
+		{
+			provider: fontProviders.google(),
+			name: 'Inter',
+			cssVariable: '--font-sans',
+			weights: [400, 500, 600],
+			styles: ['normal'],
+			subsets: ['latin'],
+			fallbacks: ['system-ui', 'sans-serif'],
 		},
 	],
 });

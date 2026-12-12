@@ -1,12 +1,47 @@
 ---
-import { getPosts } from '../utils/posts';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { FEATURED_POSTS, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import {
+	getPosts,
+	isArchived,
+	readingMinutes,
+	tagCounts,
+	tagLabel,
+} from '../utils/posts';
 
 const posts = await getPosts();
+
+// "Start here": the chosen posts, in the chosen order; newest posts if none.
+const featured = FEATURED_POSTS.map((id) =>
+	posts.find((post) => post.id === id),
+).filter((post) => post !== undefined);
+const startHere = featured.length > 0 ? featured : posts.slice(0, 3);
+const startHereIds = new Set(startHere.map((post) => post.id));
+
+const recent = posts.filter(
+	(post) => !startHereIds.has(post.id) && !isArchived(post.data.pubDate),
+);
+const archive = posts.filter((post) => isArchived(post.data.pubDate));
+const archiveYears = archive.map((post) => post.data.pubDate.getFullYear());
+const topics = tagCounts(posts).slice(0, 10);
+
+const themes = [
+	{
+		title: 'Solving problems',
+		text: 'Trying things first-hand to understand what a builder intended, and spotting the patterns in how good solutions come together.',
+	},
+	{
+		title: 'Working well together',
+		text: 'Tools and habits that help people collaborate and stay organised, from someone who now leads teams.',
+	},
+	{
+		title: 'Adapting to AI',
+		text: "Experimenting with AI at every chance, as I've done with new technologies, products and ways of working throughout my career.",
+	},
+];
 ---
 
 <!doctype html>
@@ -17,53 +52,260 @@ const posts = await getPosts();
 	<body>
 		<Header />
 		<main>
-			<h1>{SITE_TITLE}</h1>
-			<p>
-				Notes on building, learning, and the ideas worth carrying forward.
-				Browse everything in the <a href="/blog/">archive</a> or subscribe via{' '}
-				<a href="/rss.xml">RSS</a>.
-			</p>
+			<section class="intro">
+				<h1>
+					I write to think more deeply about solving problems, and the craft of
+					building.
+				</h1>
+				<p class="lede">
+					I'm Praveer. I've loved solving problems with technology for 17+
+					years, and for the last 8 I've also led teams. Writing is how I make
+					sense of what I'm learning, and sharing it is how I learn more.
+				</p>
+				<a class="more" href="/about/">
+					More about me →
+				</a>
+			</section>
 
-			<h2>Posts</h2>
-			<ul class="post-list">
-				{posts.map((post) => (
-					<li>
-						<a href={`/blog/${post.id}/`}>{post.data.title}</a>
-						<FormattedDate date={post.data.pubDate} />
-					</li>
+			<section class="themes" aria-label="What I write about">
+				{themes.map((theme) => (
+					<div>
+						<h2>{theme.title}</h2>
+						<p>{theme.text}</p>
+					</div>
 				))}
-			</ul>
+			</section>
+
+			<section>
+				<h2 class="eyebrow">Start here</h2>
+				<div class="start-here">
+					{startHere.map((post) => (
+						<a href={`/blog/${post.id}/`}>
+							<span class="meta">
+								<FormattedDate date={post.data.pubDate} /> ·{' '}
+								{readingMinutes(post.body)} min read
+							</span>
+							<span class="title">{post.data.title}</span>
+							<span class="desc">{post.data.description}</span>
+						</a>
+					))}
+				</div>
+			</section>
+
+			<div class="columns">
+				<div class="lists">
+					{recent.length > 0 && (
+						<section>
+							<h2 class="eyebrow">Latest</h2>
+							<ul class="post-list">
+								{recent.map((post) => (
+									<li>
+										<a href={`/blog/${post.id}/`}>
+											<span class="title">{post.data.title}</span>
+											<FormattedDate date={post.data.pubDate} />
+										</a>
+									</li>
+								))}
+							</ul>
+						</section>
+					)}
+					{archive.length > 0 && (
+						<section>
+							<h2 class="eyebrow">
+								From the archive · {Math.min(...archiveYears)}–
+								{Math.max(...archiveYears)}
+							</h2>
+							<p class="note">
+								Java, functional and reactive programming. Older, but still
+								useful.
+							</p>
+							<ul class="post-list">
+								{archive.slice(0, 5).map((post) => (
+									<li>
+										<a href={`/blog/${post.id}/`}>
+											<span class="title">{post.data.title}</span>
+											<span class="year">
+												{post.data.pubDate.getFullYear()}
+											</span>
+										</a>
+									</li>
+								))}
+							</ul>
+						</section>
+					)}
+					<a class="more" href="/blog/">
+						All {posts.length} posts →
+					</a>
+				</div>
+				<aside>
+					<h2 class="eyebrow">Topics</h2>
+					<ul class="topics">
+						{topics.map(({ tag }) => (
+							<li>
+								<a href={`/tags/${tag}/`}>{tagLabel(tag)}</a>
+							</li>
+						))}
+					</ul>
+				</aside>
+			</div>
 		</main>
 		<Footer />
 		<style>
-			.post-list {
-				list-style: none;
-				padding: 0;
+			.intro {
+				max-width: 760px;
+				padding: 3em 0 2.5em;
 			}
-			.post-list li {
+			.intro h1 {
+				font-size: clamp(2.2rem, 5vw, 3.5rem);
+				line-height: 1.08;
+				letter-spacing: -0.01em;
+				margin-bottom: 0.45em;
+			}
+			.lede {
+				font-family: var(--font-serif);
+				font-size: 1.3em;
+				line-height: 1.5;
+				margin: 0 0 1em;
+			}
+			.more {
+				font-weight: 500;
+				text-decoration: none;
+			}
+			.more:hover {
+				text-decoration: underline;
+			}
+			.themes {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+				gap: 2em;
+				padding: 2em 0 0;
+				margin-bottom: 4em;
+				border-top: 1px solid rgb(var(--gray-light));
+			}
+			.themes h2 {
+				font-size: 1.3em;
+				font-weight: 600;
+				margin-bottom: 0.3em;
+			}
+			.themes p {
+				margin: 0;
+				font-size: 0.9em;
+				color: rgb(var(--gray));
+			}
+			.eyebrow {
+				font-family: var(--font-sans);
+				font-size: 0.75em;
+				font-weight: 600;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				color: var(--accent);
+				margin: 0 0 1.25em;
+			}
+			.start-here {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+				gap: 2.5em;
+				padding-top: 1.5em;
+				margin-bottom: 4em;
+				border-top: 1px solid rgb(var(--black));
+			}
+			.start-here a {
+				display: flex;
+				flex-direction: column;
+				gap: 0.6em;
+				text-decoration: none;
+				color: rgb(var(--black));
+			}
+			.start-here .meta {
+				font-size: 0.8em;
+				color: rgb(var(--gray));
+			}
+			.start-here .title {
+				font-family: var(--font-serif);
+				font-size: 1.5em;
+				font-weight: 500;
+				line-height: 1.2;
+			}
+			.start-here a:hover .title {
+				color: var(--accent);
+			}
+			.start-here .desc {
+				font-family: var(--font-serif);
+				font-size: 1.05em;
+				line-height: 1.5;
+				color: rgb(var(--gray-dark));
+			}
+			.columns {
 				display: flex;
 				flex-wrap: wrap;
-				gap: 0.25em 0.75em;
-				align-items: baseline;
-				justify-content: space-between;
-				margin-bottom: 0.6em;
+				gap: 3em 4em;
+				margin-bottom: 2em;
 			}
-			/* Without min-width: 0 the anchor's implicit min-width: auto stops it
-			   shrinking below max-content, so a long title claims the whole row and
-			   pushes the date onto the next flex line. Shrinking it lets the title
-			   wrap while the date stays on the first line (via align-items: baseline). */
-			.post-list li a {
-				flex: 1;
+			.lists {
+				flex: 999 1 480px;
 				min-width: 0;
 			}
-			/* <time> is rendered by FormattedDate, so it carries no scope
-			   attribute — :global is required for these rules to apply at all. */
-			.post-list li :global(time) {
-				color: rgb(var(--gray));
+			.lists section {
+				margin-bottom: 2.5em;
+			}
+			.note {
+				margin: -0.75em 0 1em;
 				font-size: 0.9em;
+				color: rgb(var(--gray));
+			}
+			.post-list {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+			}
+			.post-list a {
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+				gap: 1.5em;
+				padding: 0.8em 0;
+				border-top: 1px solid rgb(var(--gray-light));
+				text-decoration: none;
+				color: rgb(var(--black));
+			}
+			.post-list .title {
+				font-family: var(--font-serif);
+				font-size: 1.2em;
+				line-height: 1.3;
+			}
+			.post-list a:hover .title {
+				color: var(--accent);
+			}
+			.post-list .year,
+			.post-list :global(time) {
+				font-size: 0.85em;
+				color: rgb(var(--gray));
 				white-space: nowrap;
-				flex-shrink: 0;
-				margin-left: auto;
+			}
+			aside {
+				flex: 1 1 220px;
+				min-width: 0;
+			}
+			.topics {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.6em;
+			}
+			.topics a {
+				display: inline-block;
+				padding: 0.4em 0.9em;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 999px;
+				font-size: 0.85em;
+				color: rgb(var(--gray-dark));
+				text-decoration: none;
+			}
+			.topics a:hover {
+				border-color: var(--accent);
+				color: var(--accent);
 			}
 		</style>
 	</body>

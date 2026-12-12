@@ -3,7 +3,22 @@
 
 export const SITE_TITLE = "Praveer's Musings";
 export const SITE_DESCRIPTION =
-	'A place where Praveer shares his learnings on software craftsmanship.';
+	'Praveer Gupta writes to think more deeply about solving problems, the craft of building software, and adapting to AI.';
+
+export const LINKEDIN_URL =
+	'https://www.linkedin.com/in/praveer-gupta-550159a/';
+
+// Post ids (folder names under src/content/blog) shown under "Start here" on
+// the home page, in this order. Change them as better posts arrive.
+// How many of the newest (non-archive) posts the Writing page shows in full,
+// with descriptions. Older posts move into the table below.
+export const LATEST_POSTS_COUNT = 5;
+
+export const FEATURED_POSTS = [
+	'keeping-up-with-the-code-an-agentic-workflow-for-reviewing-pull-requests',
+	'a-new-way-to-learn-and-build-software',
+	'build-once-deploy-many-the-anatomy-of-this-blog',
+];
 
 // giscus (GitHub Discussions-backed comments). Fill repoId + categoryId from
 // https://giscus.app after enabling Discussions and installing the giscus app.

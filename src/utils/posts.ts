@@ -52,3 +52,33 @@ export function relatedPosts(post: Post, posts: Post[], limit = 3) {
 		.slice(0, limit)
 		.map(({ other }) => other);
 }
+
+// Tag names are lowercase slugs; these read better with their usual casing.
+const TAG_LABELS: Record<string, string> = {
+	ai: 'AI',
+	devops: 'DevOps',
+	rest: 'REST',
+	api: 'API',
+};
+
+/** A tag slug as readers should see it: "functional-programming" → "Functional programming". */
+export function tagLabel(tag: string) {
+	if (TAG_LABELS[tag]) return TAG_LABELS[tag];
+	const words = tag.split('-').map((w) => TAG_LABELS[w] ?? w);
+	const first = words[0] ?? '';
+	return [
+		first.charAt(0).toUpperCase() + first.slice(1),
+		...words.slice(1),
+	].join(' ');
+}
+
+/** Tags across `posts`, most used first, with how many posts use each. */
+export function tagCounts(posts: Post[]) {
+	const counts = new Map<string, number>();
+	for (const post of posts)
+		for (const tag of post.data.tags)
+			counts.set(tag, (counts.get(tag) ?? 0) + 1);
+	return [...counts]
+		.map(([tag, count]) => ({ tag, count }))
+		.sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+}
