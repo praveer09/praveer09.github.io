@@ -58,22 +58,12 @@ const themes = [
 					building.
 				</h1>
 				<p class="lede">
-					I'm Praveer. I've loved solving problems with technology for 17+
-					years, and for the last 8 I've also led teams. Writing is how I make
-					sense of what I'm learning, and sharing it is how I learn more.
+					I'm Praveer: 17+ years solving problems with technology, the last 8
+					also leading teams.{' '}
+					<a class="more" href="/about/">
+						More about me →
+					</a>
 				</p>
-				<a class="more" href="/about/">
-					More about me →
-				</a>
-			</section>
-
-			<section class="themes" aria-label="What I write about">
-				{themes.map((theme) => (
-					<div>
-						<h2>{theme.title}</h2>
-						<p>{theme.text}</p>
-					</div>
-				))}
 			</section>
 
 			<section>
@@ -88,6 +78,18 @@ const themes = [
 							<span class="title">{post.data.title}</span>
 							<span class="desc">{post.data.description}</span>
 						</a>
+					))}
+				</div>
+			</section>
+
+			<section class="themes-section">
+				<h2 class="eyebrow">What I write about</h2>
+				<div class="themes">
+					{themes.map((theme) => (
+						<div>
+							<h3>{theme.title}</h3>
+							<p>{theme.text}</p>
+						</div>
 					))}
 				</div>
 			</section>
@@ -151,21 +153,22 @@ const themes = [
 		</main>
 		<Footer />
 		<style>
+			/* Kept short so the first posts show without scrolling. */
 			.intro {
 				max-width: 760px;
-				padding: 3em 0 2.5em;
+				padding: 1.75em 0 2em;
 			}
 			.intro h1 {
-				font-size: clamp(2.2rem, 5vw, 3.5rem);
-				line-height: 1.08;
+				font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+				line-height: 1.12;
 				letter-spacing: -0.01em;
-				margin-bottom: 0.45em;
+				margin-bottom: 0.4em;
 			}
 			.lede {
 				font-family: var(--font-serif);
-				font-size: 1.3em;
+				font-size: 1.15em;
 				line-height: 1.5;
-				margin: 0 0 1em;
+				margin: 0;
 			}
 			.more {
 				font-weight: 500;
@@ -174,15 +177,17 @@ const themes = [
 			.more:hover {
 				text-decoration: underline;
 			}
+			.themes-section {
+				margin-bottom: 4em;
+			}
 			.themes {
 				display: grid;
 				grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 				gap: 2em;
-				padding: 2em 0 0;
-				margin-bottom: 4em;
+				padding-top: 1.5em;
 				border-top: 1px solid rgb(var(--gray-light));
 			}
-			.themes h2 {
+			.themes h3 {
 				font-size: 1.3em;
 				font-weight: 600;
 				margin-bottom: 0.3em;
