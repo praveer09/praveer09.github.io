@@ -26,8 +26,7 @@ Check the post and report every problem at once. Fix only the mechanical ones yo
 
 1. Set `draft: false` and `pubDate` to today (or the date the author gives).
 2. Commit on the `post/<slug>` branch: `Add post: <title>`.
-3. Push, and open a PR to `master` titled `Add post: <title>`. Say `Closes #<n>` if it
-   came from an idea issue.
+3. Push, and open a PR to `master` titled `Add post: <title>`.
 4. Wait for CI (`gh pr checks <pr> --watch`). If it fails, read the logs, fix, and push.
    Don't build locally unless the logs aren't enough.
 5. Give the author the Cloudflare preview link from the PR. **The author merges**;

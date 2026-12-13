@@ -51,7 +51,7 @@ astro.config.mjs       site, integrations (mdx, sitemap), Mermaid rehype, fonts
 ## Common tasks
 
 ### Add a new post
-The usual way is with the writing skills (`blog-idea`, `blog-draft`, `blog-diagram`,
+The usual way is with the writing skills (`blog-draft`, `blog-diagram`,
 `blog-publish`). See [`AGENTS.md`](../AGENTS.md) and [`writing/`](./writing/).
 Drafts (`draft: true`) show in `pnpm dev` only. By hand:
 
