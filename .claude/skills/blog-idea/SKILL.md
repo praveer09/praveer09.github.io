@@ -7,7 +7,7 @@ description: Records a blog post idea for praveergupta.in as a GitHub issue labe
 
 The backlog is the GitHub issues labelled `idea` in this repo. Read
 [`docs/writing/audience.md`](../../../docs/writing/audience.md) first for the
-audience and the three topics.
+audience and the three topics (the site's themes).
 
 ## Record an idea
 
@@ -22,7 +22,7 @@ audience and the three topics.
    and this body:
 
    ```markdown
-   **Topic:** AI-assisted engineering | Engineering leadership | Software craft
+   **Topic:** Solving problems | Working well together | Adapting to AI
    **Angle:** what's specific or contrarian about this take, in one sentence
    **Reader takeaway:** what the reader can do or think differently afterwards
    **Why me / why now:** the experience or trigger behind it

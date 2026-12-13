@@ -1,7 +1,7 @@
 # Praveer's Musings
 
-The source code for [praveergupta.in](https://praveergupta.in) — my personal blog,
-where I share my learnings on software craftsmanship.
+The source code for [praveergupta.in](https://praveergupta.in) — my personal blog:
+notes on solving problems, building software and adapting to AI.
 
 It's a statically generated site built with [Astro](https://astro.build), authored
 in Markdown/MDX, and deployed to GitHub Pages.

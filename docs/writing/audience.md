@@ -19,13 +19,16 @@ developers. Most of them arrive from LinkedIn.
 
 ## Topics
 
-New posts fit one of these, and `blog-idea` tags ideas with one:
+These are the three themes on the home and About pages. New posts fit one of
+them, and `blog-idea` files each idea under one:
 
-1. **AI-assisted engineering**: building and learning with AI agents, and where
+1. **Solving problems**: trying things first-hand to understand what a builder
+   intended, and spotting the patterns in how good solutions come together.
+   Design, architecture, testing and delivery fit here.
+2. **Working well together**: tools and habits that help people collaborate and
+   stay organised, and what leading teams teaches about delivering.
+3. **Adapting to AI**: experimenting with AI as it changes how we work, and where
    human judgement stays essential.
-2. **Engineering leadership**: lessons from 17+ years of building software and
-   teams.
-3. **Software craft**: design, testing, architecture and delivery practices.
 
 Posts from 2014–2018 (Java, RxJava, Spring) are an archive. Link to them when
 they're useful, but don't write new posts in that style.
