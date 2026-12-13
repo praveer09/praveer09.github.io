@@ -20,7 +20,7 @@ developers. Most of them arrive from LinkedIn.
 ## Topics
 
 These are the three themes on the home and About pages. New posts fit one of
-them, and `blog-idea` files each idea under one:
+them, and each idea is filed under one:
 
 1. **Solving problems**: trying things first-hand to understand what a builder
    intended, and spotting the patterns in how good solutions come together.

@@ -6,14 +6,14 @@ static site with posts in Markdown. How it is built and deployed:
 
 ## Writing posts
 
-Writing runs through four skills in `.claude/skills/`, one per stage:
+Writing runs through three skills in `.claude/skills/`, one per stage. Ideas are
+kept privately by the author; a post starts from the idea they give `blog-draft`.
 
-| Stage   | Skill          | What it does                                                                |
-| ------- | -------------- | --------------------------------------------------------------------------- |
-| Idea    | `blog-idea`    | Records an idea as a GitHub issue labelled `idea`; picks what to write next |
-| Draft   | `blog-draft`   | Creates the draft post, outlines it, and edits the author's writing         |
-| Diagram | `blog-diagram` | Adds a Mermaid diagram or an Excalidraw sketch                              |
-| Publish | `blog-publish` | Runs the checklist, opens the PR, drafts the LinkedIn post                  |
+| Stage   | Skill          | What it does                                                        |
+| ------- | -------------- | ------------------------------------------------------------------- |
+| Draft   | `blog-draft`   | Creates the draft post, outlines it, and edits the author's writing |
+| Diagram | `blog-diagram` | Adds a Mermaid diagram or an Excalidraw sketch                      |
+| Publish | `blog-publish` | Runs the checklist, opens the PR, drafts the LinkedIn post          |
 
 Every skill follows [`docs/writing/`](docs/writing/): the style guide, the audience
 and the frontmatter rules.

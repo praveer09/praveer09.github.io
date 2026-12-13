@@ -1,6 +1,6 @@
 ---
 name: blog-draft
-description: Starts and develops a blog post for praveergupta.in. Creates the draft post file from an idea issue or a prompt, proposes an outline, and edits the author's writing against the blog's style guide. Use when the author wants to start writing a post, outline it, or get feedback or edits on a draft.
+description: Starts and develops a blog post for praveergupta.in. Creates the draft post file from the idea the author gives, proposes an outline, and edits the author's writing against the blog's style guide. Use when the author wants to start writing a post, outline it, or get feedback or edits on a draft.
 ---
 
 # Blog draft
@@ -15,7 +15,9 @@ opinions for the author. Where content is missing, leave `TODO(author): …`.
 
 ## Start a post
 
-1. Get the idea: an issue number (`gh issue view <n>`) or the author's description.
+1. Get the idea from the author: a sentence, or a brief with a theme, angle, reader
+   takeaway and notes. Ask for what's missing. Check the theme is one of the topics
+   in [`docs/writing/audience.md`](../../../docs/writing/audience.md).
 2. Propose a title, slug and 3 description options; let the author pick.
 3. Make a branch `post/<slug>` from an up-to-date `master`.
 4. Create `src/content/blog/<slug>/index.md` with `draft: true`, today's date, 2–3
