@@ -34,9 +34,7 @@ This changes the shape of a personal agent. My personal brain is mine. The agent
 
 There is also a _network effect_ here: something becomes more useful to each person as more people use it. The more people in my family and friend circle who use Muse, the more useful collaboration becomes for each of us. One connection helps with one plan. More connections make more of personal life manageable in the same way.
 
-When I connected my spouse's and friends' Muses, one question came up straight away: **what all is shared?** Even though I am aware of the technologies, I also had to ask to verify my understanding. The explicit questions Muse asked me about the sharing model during connection setup made it easy to understand. There were two options: share only what belongs to the shared spaces, or share nothing and ask first each time. Both people should be able to answer what all is shared in plain words. Even with those questions, it could be made clearer.
-
-<!-- TODO(author): say what would make it clearer, for example a one-line summary of what is shared on each connection. -->
+When I connected my spouse's and friends' Muses, one question came up straight away: **what all is shared?** Even though I am aware of the technologies, I also had to ask to verify my understanding. The explicit questions Muse asked me about the sharing model during connection setup made it easy to understand. There were two options: share only what belongs to the shared spaces, or share nothing and ask first each time. Both people should be able to answer what all is shared in plain words.
 
 ## Zero trust, transparency and control
 
