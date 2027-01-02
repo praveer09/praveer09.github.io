@@ -1,5 +1,5 @@
 ---
-title: 'Early experience with Muse: what makes a personal agent useful'
+title: 'Early experience with Muse: why collaboration makes a personal agent useful'
 description: 'What I wanted from a personal agent outside work, and how Muse from Meta became useful through chat, spaces, shared planning and zero trust adoption.'
 pubDate: '2027-01-02'
 tags: [ai, collaboration, agents]
