@@ -21,22 +21,27 @@ Here is the whole setup on one page: where I talk to my Muse, and what runs in t
 ```mermaid
 flowchart LR
   accTitle: Where I talk to my Muse, and what runs in the cloud
-  accDescr: I reach the same Muse from the browser on my laptop, the Muse app and WhatsApp on my phone, and Muse email. My Muse runs in the cloud, with its own computer and browser, settings I can see (System Files, Soul and Memory), and a library of documents and spaces.
+  accDescr: I reach the same Muse from the browser on my laptop and the Muse app and WhatsApp on my phone, and I forward mail from my own email to its email address. My Muse runs in the cloud, with its own email address, its own computer and browser, settings I can see (System Files, Soul and Memory), and a library of documents and spaces.
   subgraph clients["Where I talk to it"]
     direction TB
     Browser["Browser<br/>on my laptop"]
     App["Muse app<br/>on my phone"]
     WA["WhatsApp<br/>on my phone"]
-    Email["Muse email"]
+    Mail["My email"]
   end
   subgraph cloud["In the cloud"]
     direction TB
+    MuseMail["Its own<br/>email address"]
     Muse["My Muse"]
     Computer["Its own computer,<br/>with a browser"]
     Settings["Settings I can see:<br/>System Files, Soul, Memory"]
     Library["Library:<br/>documents and spaces"]
   end
-  clients --> Muse
+  Browser --> Muse
+  App --> Muse
+  WA --> Muse
+  Mail -->|forward| MuseMail
+  MuseMail --> Muse
   Muse --> Computer
   Muse --> Settings
   Muse --> Library
