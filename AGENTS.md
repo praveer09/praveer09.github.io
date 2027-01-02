@@ -27,3 +27,17 @@ Do not run local build, lint or typecheck for routine changes. Push a branch, op
 pull request and let GitHub Actions and the Cloudflare Pages preview validate it
 (see [`.github/copilot-instructions.md`](.github/copilot-instructions.md)). Never
 merge a pull request; the author does that.
+
+## Git
+
+Other sessions may work in this repo at the same time, so the main checkout stays on
+`master` and is never edited. Make each change in its own worktree, created fresh
+for the task (installing packages there takes about 20 seconds, from pnpm's store):
+
+```sh
+git worktree add ../praveer09.github.io-worktrees/claude/<branch> -b <branch> origin/master
+```
+
+Other tools use their own folder under `praveer09.github.io-worktrees/`. Stage files
+by name; never `git add -A`, `git add .` or `git commit -a`. After the pull request
+is merged, pull in the main checkout and remove the worktree.
