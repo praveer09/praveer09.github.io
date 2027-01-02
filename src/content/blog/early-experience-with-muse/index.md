@@ -28,7 +28,7 @@ On wider screens, like a laptop and above, Muse also provides a canvas on the ri
 
 ## Collaborating with family and friends' Muses
 
-The interesting part was collaborating with the Muses of family and friends, like travel planning together and tracking to-dos. Planning a trip is a good example. Not everyone is available every time. **Having agents does help.** The shared plan can keep moving, with separate to-dos and clarifications for each person, without everyone having to be present for every small decision. I can request or share information with my family and friends by connecting our Muses, and my Muse communicates with their Muses. Each Muse understands its person and can communicate in the person's preference and style.
+Planning a trip with family and friends usually stalls on one thing: not everyone is available at the same time. This is where working with their Muses became the most interesting part for me. **The shared plan keeps moving without everyone in the room.** Each person gets their own to-dos and questions to answer, in their own time. Once our Muses are connected, my Muse asks theirs for information or passes it on, and each one talks to its person in the way that person prefers.
 
 This changes the shape of a personal agent. My personal brain is mine. The agent I use at work is also mostly for my work. Here, Muse can work with other people's Muses. My spouse and I can keep shared to-dos in one place. A learning tracker can be shared at home. I do not have to relay every message myself. The shared space becomes the common ground, and **my private chat stays private.** That separation is important.
 
