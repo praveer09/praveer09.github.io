@@ -10,8 +10,6 @@ I wanted a personal agent for things outside of work, with manageable context, w
 
 That is the lens with which I started using Muse from Meta. I was able to get up to speed very quickly. I am really delighted by the features it has provided so far. **Collaboration with friends and family is what brings the usefulness out.** This is my early experience, not a comparison with other bots.
 
-<!-- TODO(author): if you have any connection to Meta, add a one-line disclosure here or at the end. -->
-
 I am not new to this space. I have been using AI agents for the last 7 months: always-on agents at work, and others I explore outside work. I also maintain my personal brain myself. So I was looking at Muse with some background, and with specific things I wanted it to help with.
 
 ## Chat, spaces and canvas
