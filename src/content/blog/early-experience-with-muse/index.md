@@ -68,19 +68,16 @@ Here is how that looks for a shared trip plan:
 ```mermaid
 flowchart LR
   accTitle: How Muses collaborate on a shared plan
-  accDescr: I talk to my Muse in a private chat. The documents and spaces it creates, like the trip plan, are stored in my library, linked to me and shared with family and friends. Their Muses work on what is shared, and my Muse asks theirs for information or passes it on. Each private chat stays private.
-  subgraph mine["Private to me"]
+  accDescr: Mine holds me, my Muse and my library. I talk to my Muse in a private chat, and it stores documents and spaces, like the trip plan, in my library. Only what I share leaves my side: the trip plan is shared with a family member's or friend's Muse, on their side. The two Muses also ask each other for information or pass it on. Each private chat stays private.
+  subgraph mine["Mine"]
     direction TB
     Me["Me"] <-->|private chat| MyMuse["My Muse"]
+    MyMuse -->|stores| Plan["My library:<br/>trip plan<br/>(a document or space)"]
   end
-  subgraph library["My library"]
-    Plan["Trip plan<br/>(a document or space)<br/>linked to me,<br/>shared with them"]
-  end
-  subgraph theirs["Private to them"]
+  subgraph theirs["Theirs"]
     direction TB
     TheirMuse["Their Muse"] <-->|private chat| Them["Family member<br/>or friend"]
   end
-  MyMuse -->|stores| Plan
   Plan -->|shared with| TheirMuse
   MyMuse <-.->|"ask for or<br/>pass on information"| TheirMuse
 ```
