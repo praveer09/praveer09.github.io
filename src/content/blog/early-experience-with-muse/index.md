@@ -16,6 +16,32 @@ I am not new to this space. For the last 7 months I have used always-on agents a
 
 The first thing I noticed was speed: the whole application is remarkably responsive. It also fits into apps I already use. On my laptop I use only the browser version. On my phone I use both WhatsApp and the Muse app. I didn't have to install something new everywhere.
 
+Here is the whole setup on one page: where I talk to my Muse, and what runs in the cloud.
+
+```mermaid
+flowchart LR
+  accTitle: Where I talk to my Muse, and what runs in the cloud
+  accDescr: I reach the same Muse from the browser on my laptop, the Muse app and WhatsApp on my phone, and Muse email. My Muse runs in the cloud, with its own computer and browser, settings I can see (System Files, Soul and Memory), and a library of documents and spaces.
+  subgraph clients["Where I talk to it"]
+    direction TB
+    Browser["Browser<br/>on my laptop"]
+    App["Muse app<br/>on my phone"]
+    WA["WhatsApp<br/>on my phone"]
+    Email["Muse email"]
+  end
+  subgraph cloud["In the cloud"]
+    direction TB
+    Muse["My Muse"]
+    Computer["Its own computer,<br/>with a browser"]
+    Settings["Settings I can see:<br/>System Files, Soul, Memory"]
+    Library["Library:<br/>documents and spaces"]
+  end
+  clients --> Muse
+  Muse --> Computer
+  Muse --> Settings
+  Muse --> Library
+```
+
 There are some choices that I like. For example, when I click on "Create a space", it adds a text to the chat and takes me to the Main Chat. **Everything is driven as a conversation.** Buttons are not separate flows. They are shortcuts that write into the chat, and then the work happens from there. I have used the main chat, side chats for separate topics, spaces, Muse email and the WhatsApp channel. Side chats help me keep context manageable. One topic stays in one place.
 
 Spaces can be thought of as small apps that help you manage information through interaction. A tracker, a planner or a list does not have to stay as a long chat. It can become a page with the information arranged in a way that is easy to use, return to, update and share.
