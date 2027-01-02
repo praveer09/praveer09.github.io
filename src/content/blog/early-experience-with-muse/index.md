@@ -96,7 +96,9 @@ One thing I liked about Muse is how everything is visible to me, like System Fil
 
 The same openness holds while it works. When Muse uses a browser to find things out, I can watch it when I need to. I see the process, not only the conclusion, and that is what I want from any system I trust.
 
-## Goals, organisation and proactivity
+## Keeping it manageable as it grows
+
+I wanted an agent that keeps things manageable without overloading me. Over weeks and months, that depends on how work and files are organised.
 
 **Goals.** A goal is how Muse helps us manage something that is long term. It could run for multiple days, weeks or months. It is not only a label for a chat.
 
@@ -110,8 +112,6 @@ In the short run, I have also addressed this by setting up a file index and a mo
 
 Connecting one of the supported storage services is an option, but I haven't done that yet. For now, I download important files and save them where I know I will look for them later. That is zero trust applied to files: the important copy lives where I can find it.
 
-**Proactivity.** There is also the Ideas feature. As I understand, this is where Muse is proactively guiding me on what I can do more with its help. Most things start with me asking. Ideas starts from Muse's side. I am still figuring out the most effective way to use this feature.
-
 ## Useful so far
 
 Muse has provided what I wanted so far, and it became useful quickly because setup and daily use are driven as a conversation. **Working with the Muses of family and friends is what brings the usefulness out.**
@@ -119,5 +119,7 @@ Muse has provided what I wanted so far, and it became useful quickly because set
 The parts I value most are not only the features. They are the choices behind them. Share explicitly. Give only relevant information. Keep memory and instructions visible. Let me see the browser when needed. Organise work as goals when a pattern emerges.
 
 The free tier matters too; Muse offers one at the time of writing. It lets more of my family and friends join in, which is what makes collaboration work. Personal use is a convenience, and like other conveniences, I would be okay to pay for it.
+
+One feature I am still learning is Ideas. As I understand, this is where Muse proactively suggests what more I can do with its help. Most things start with me asking; Ideas starts from Muse's side. I am still figuring out the most effective way to use it.
 
 The open question for me is the long run. Files, memory and goals will keep growing. I will need to review and keep them tidy. If that stays manageable, this will become a regular part of how I manage things outside work.
