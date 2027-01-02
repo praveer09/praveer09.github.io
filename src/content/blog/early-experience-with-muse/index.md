@@ -32,6 +32,28 @@ Planning a trip with family and friends usually stalls on one thing: not everyon
 
 This changes the shape of a personal agent. My personal brain is only mine, and the agent I use at work is mostly for work. Muse supports talking to other people's Muses. My spouse and I keep shared to-dos in one place, and a learning tracker can be shared at home. I don't have to relay every message myself. The shared space becomes the common ground, and **my private chat stays private.** That separation matters.
 
+Here is how that looks for a shared trip plan:
+
+```mermaid
+flowchart LR
+  accTitle: How Muses collaborate on a shared plan
+  accDescr: I talk to my Muse in a private chat, and a family member or friend talks to their own Muse the same way. Both Muses work on a shared space, the trip plan, and ask each other for information or pass it on. Each private chat stays private.
+  subgraph mine["Private to me"]
+    direction TB
+    Me["Me"] <-->|private chat| MyMuse["My Muse"]
+  end
+  subgraph shared["Shared space"]
+    Plan["Trip plan:<br/>to-dos and questions<br/>for each person"]
+  end
+  subgraph theirs["Private to them"]
+    direction TB
+    TheirMuse["Their Muse"] <-->|private chat| Them["Family member<br/>or friend"]
+  end
+  MyMuse <--> Plan
+  TheirMuse <--> Plan
+  MyMuse <-.->|"ask for or<br/>pass on information"| TheirMuse
+```
+
 There is also a _network effect_ here: something becomes more useful to each person as more people use it. The more people in my family and friend circle who use Muse, the more useful collaboration becomes for each of us. One connection helps with one plan. More connections make more of personal life manageable in the same way.
 
 Connecting my spouse's and friends' Muses raised one question straight away: **what all is shared?** I know the technology, and I still had to ask. Muse's setup questions answered it with two choices: share only what belongs to shared spaces, or share nothing and ask first each time. So the setup already covers it. Still, what is shared will always be on top of people's minds, so it deserves the most attention: both people should be able to say what is shared, in plain words.
