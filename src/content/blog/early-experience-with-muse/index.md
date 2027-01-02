@@ -12,7 +12,7 @@ That was the lens I used when I started with Muse from Meta. I got up to speed q
 
 I am not new to this space. For the last 7 months I have used always-on agents at work and explored others outside it. So I came to Muse with some background, and with specific things I wanted help with.
 
-## Chat, spaces and canvas
+## Everything is a conversation
 
 The first thing I noticed was speed: the whole application is remarkably responsive. It also fits into apps I already use. On my laptop I use only the browser version. On my phone I use both WhatsApp and the Muse app. I didn't have to install something new everywhere.
 
@@ -57,7 +57,7 @@ My experience of using apps so far helps a great deal here. I know what a good l
 
 On wider screens, Muse shows a canvas beside the chat, like other AI apps do. What I miss is **commenting on a part of the canvas**, which I rely on in the GitHub Copilot and Claude apps. Without it, I describe in a long message which section I mean. I prefer typing to voice, because it makes me slow down and be precise, so this gap pinches more.
 
-## Collaborating with family and friends' Muses
+## When my Muse works with theirs
 
 Planning a trip with family and friends usually stalls on one thing: not everyone is available at the same time. This is where working with their Muses became the most interesting part for me. **The shared plan keeps moving without everyone in the room.** Each person gets their own to-dos and questions to answer, in their own time. Once our Muses are connected, my Muse asks theirs for information or passes it on, and each one talks to its person in the way that person prefers.
 
@@ -86,7 +86,7 @@ There is also a _network effect_ here: something becomes more useful to each per
 
 Connecting my spouse's and friends' Muses raised one question straight away: **what all is shared?** Muse's setup questions answered it with two choices: share only what belongs to shared spaces, or share nothing and ask first each time. Still, what is shared will always be on top of people's minds, so it deserves the most attention: both people should be able to say what is shared, in plain words.
 
-## Zero trust, transparency and control
+## Trust, earned in increments
 
 I have been adopting it in a _zero trust_ model: give it only the information that is relevant. As an example, rather than connecting my Gmail account, I have so far preferred to forward relevant content as mail to Muse email. This way, I decide what goes in. I can start narrow and widen access only when there is a real need.
 
