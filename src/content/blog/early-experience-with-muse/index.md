@@ -3,7 +3,7 @@ title: 'Early experience with Muse: why collaboration makes an agent useful'
 description: 'Why a personal agent outside work gets useful when it works with the agents of family and friends, and how to adopt one in a zero trust way, step by step.'
 pubDate: '2027-01-02'
 tags: [ai, collaboration]
-draft: true
+draft: false
 ---
 
 I wanted a personal agent for things outside work: one that keeps context manageable and doesn't add to what I already have to remember. I also wanted it to work with my family and friends.
