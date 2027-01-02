@@ -1,6 +1,6 @@
 ---
-title: 'Early experience with Muse: how quickly a personal agent becomes useful'
-description: 'What I wanted from a personal agent outside work, and how Muse from Meta became useful quickly through chat, spaces, shared planning and zero trust adoption.'
+title: 'Early experience with Muse: what makes a personal agent useful'
+description: 'What I wanted from a personal agent outside work, and how Muse from Meta became useful through chat, spaces, shared planning and zero trust adoption.'
 pubDate: '2027-01-02'
 tags: [ai, collaboration, agents]
 draft: true
@@ -9,8 +9,6 @@ draft: true
 I wanted a personal agent for things outside of work, with manageable context, without overloading me. I already have many things to remember. I also wanted to bring collaboration into play with my friends and family.
 
 That is the lens with which I started using Muse from Meta. I was able to get up to speed very quickly. I am really delighted by the features it has provided so far. **Collaboration with friends and family is what brings the usefulness out.** This is my early experience, not a comparison with other bots.
-
-<!-- TODO(author): the title promises speed. Add one concrete example of how quickly it became useful, e.g. what you had working on the first day. -->
 
 <!-- TODO(author): if you have any connection to Meta, add a one-line disclosure here or at the end. -->
 
