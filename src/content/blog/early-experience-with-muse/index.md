@@ -16,7 +16,7 @@ I am not new to this space. I have been using AI agents for the last 7 months: a
 
 The first thing I noticed was speed. I am really amazed with the responsiveness and speed of the whole application. My setup is also deliberate. On my laptop, I am using only the browser version. On my phone, I am using both WhatsApp and the Muse app. It works across devices and in existing apps, rather than requiring me to install a new app everywhere.
 
-There are some choices that I like. For example, when I click on "Create a space", it adds a text to the chat and takes me to the Main Chat. **Everything is driven by chat.** Buttons are not separate flows. They are shortcuts that write into the chat, and then the work happens from there. I have used the main chat, side chats for separate topics, spaces, Muse email and the WhatsApp channel. Side chats help me keep context manageable. One topic stays in one place.
+There are some choices that I like. For example, when I click on "Create a space", it adds a text to the chat and takes me to the Main Chat. **Everything is driven as a conversation.** Buttons are not separate flows. They are shortcuts that write into the chat, and then the work happens from there. I have used the main chat, side chats for separate topics, spaces, Muse email and the WhatsApp channel. Side chats help me keep context manageable. One topic stays in one place.
 
 Spaces can be thought of as small apps that help you manage information through interaction. A tracker, a planner or a list does not have to stay as a long chat. It can become a page with the information arranged in a way that is easy to use, return to, update and share.
 
@@ -64,7 +64,7 @@ One option I can think of is using one of the connectors to supported storage op
 
 ## Useful so far
 
-Muse has provided what I wanted so far, and it became useful quickly because setup and daily use are driven by chat. **Working with the Muses of family and friends is what brings the usefulness out.**
+Muse has provided what I wanted so far, and it became useful quickly because setup and daily use are driven as a conversation. **Working with the Muses of family and friends is what brings the usefulness out.**
 
 The parts I value most are not only the features. They are the choices behind them. Share explicitly. Give only relevant information. Keep memory and instructions visible. Let me see the browser when needed. Organise work as goals when a pattern emerges.
 
