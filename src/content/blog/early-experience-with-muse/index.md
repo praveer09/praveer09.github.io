@@ -84,7 +84,7 @@ flowchart LR
 
 There is also a _network effect_ here: something becomes more useful to each person as more people use it. The more people in my family and friend circle who use Muse, the more useful collaboration becomes for each of us. One connection helps with one plan. More connections make more of personal life manageable in the same way.
 
-Connecting my spouse's and friends' Muses raised one question straight away: **what all is shared?** Muse's setup questions answered it with two choices: share only what belongs to shared spaces, or share nothing and ask first each time. So the setup already covers it. Still, what is shared will always be on top of people's minds, so it deserves the most attention: both people should be able to say what is shared, in plain words.
+Connecting my spouse's and friends' Muses raised one question straight away: **what all is shared?** Muse's setup questions answered it with two choices: share only what belongs to shared spaces, or share nothing and ask first each time. Still, what is shared will always be on top of people's minds, so it deserves the most attention: both people should be able to say what is shared, in plain words.
 
 ## Zero trust, transparency and control
 
