@@ -4,6 +4,7 @@ description: 'Why a personal agent outside work gets useful when it works with t
 pubDate: '2027-01-02'
 tags: [ai, collaboration]
 draft: false
+linkedinUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7545134342843383808/'
 ---
 
 I wanted a personal agent for things outside work: one that keeps context manageable and doesn't add to what I already have to remember. I also wanted it to work with my family and friends.
